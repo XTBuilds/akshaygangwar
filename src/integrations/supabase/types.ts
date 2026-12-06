@@ -29,6 +29,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           cover_url?: string | null
@@ -68,6 +69,7 @@ export type Database = {
           name: string
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -97,6 +99,7 @@ export type Database = {
           name: string
           timeline: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: string | null
           company?: string | null
@@ -129,6 +132,7 @@ export type Database = {
           posted_at: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -160,6 +164,7 @@ export type Database = {
           question: string
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           answer_preview?: string | null
           category?: string
@@ -197,6 +202,7 @@ export type Database = {
           tech_stack: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cover_url?: string | null
           created_at?: string
@@ -235,6 +241,7 @@ export type Database = {
           referrer: string | null
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -258,18 +265,19 @@ export type Database = {
           actor_username: string | null
           chat_id: number
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           reason: string | null
           target_user_id: number | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: number | null
           actor_username?: string | null
           chat_id: number
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           reason?: string | null
           target_user_id?: number | null
@@ -280,7 +288,7 @@ export type Database = {
           actor_username?: string | null
           chat_id?: number
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           reason?: string | null
           target_user_id?: number | null
@@ -293,15 +301,15 @@ export type Database = {
           antispam_enabled: boolean
           auto_mute_minutes: number
           chat_id: number
-          command_permissions: Json
+          command_permissions: NonNullable<Json>
           enabled: boolean
           farewell_enabled: boolean
           farewell_template: string
-          feature_flags: Json
+          feature_flags: NonNullable<Json>
           flood_limit: number
           flood_window_seconds: number
           locked: boolean
-          locked_permissions: Json
+          locked_permissions: NonNullable<Json>
           logging_enabled: boolean
           rules_text: string
           updated_at: string
@@ -310,20 +318,21 @@ export type Database = {
           welcome_enabled: boolean
           welcome_template: string
         }
+        ComputedFields: never
         Insert: {
           antiflood_enabled?: boolean
           antispam_enabled?: boolean
           auto_mute_minutes?: number
           chat_id: number
-          command_permissions?: Json
+          command_permissions?: NonNullable<Json>
           enabled?: boolean
           farewell_enabled?: boolean
           farewell_template?: string
-          feature_flags?: Json
+          feature_flags?: NonNullable<Json>
           flood_limit?: number
           flood_window_seconds?: number
           locked?: boolean
-          locked_permissions?: Json
+          locked_permissions?: NonNullable<Json>
           logging_enabled?: boolean
           rules_text?: string
           updated_at?: string
@@ -337,15 +346,15 @@ export type Database = {
           antispam_enabled?: boolean
           auto_mute_minutes?: number
           chat_id?: number
-          command_permissions?: Json
+          command_permissions?: NonNullable<Json>
           enabled?: boolean
           farewell_enabled?: boolean
           farewell_template?: string
-          feature_flags?: Json
+          feature_flags?: NonNullable<Json>
           flood_limit?: number
           flood_window_seconds?: number
           locked?: boolean
-          locked_permissions?: Json
+          locked_permissions?: NonNullable<Json>
           logging_enabled?: boolean
           rules_text?: string
           updated_at?: string
@@ -363,6 +372,7 @@ export type Database = {
           created_by: number
           keyword: string
         }
+        ComputedFields: never
         Insert: {
           chat_id: number
           created_at?: string
@@ -384,6 +394,7 @@ export type Database = {
           message_hash: string
           user_id: number
         }
+        ComputedFields: never
         Insert: {
           chat_id: number
           created_at?: string
@@ -403,6 +414,7 @@ export type Database = {
           received_at: string
           update_id: number
         }
+        ComputedFields: never
         Insert: {
           received_at?: string
           update_id: number
@@ -421,6 +433,7 @@ export type Database = {
           user_id: number
           warning_count: number
         }
+        ComputedFields: never
         Insert: {
           chat_id: number
           last_reason?: string | null
@@ -444,6 +457,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
