@@ -16,7 +16,7 @@ const messageSchema = z.object({
   caption: z.string().max(1024).optional(),
   from: userSchema.optional(),
   chat: z.object({ id: z.number().int().safe(), type: z.string().max(32), title: z.string().max(256).optional(), username: z.string().max(64).optional() }).passthrough(),
-  reply_to_message: z.lazy(() => messageSchema).optional(),
+  reply_to_message: z.object({ from: userSchema.optional() }).passthrough().optional(),
   new_chat_members: z.array(userSchema).max(100).optional(),
   left_chat_member: userSchema.optional(),
 }).passthrough();

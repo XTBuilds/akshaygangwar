@@ -43,11 +43,10 @@ function webhookSecret() {
   return secret;
 }
 
-function apiCredentials() {
-  const key = process.env["TELEGRAM_API_KEY"];
-  const gatewayKey = process.env["LOVABLE_API_KEY"];
-  if (!key || !gatewayKey) throw new Error("Telegram connection is not available");
-  return { key, gatewayKey };
+function botToken() {
+  const token = process.env["TELEGRAM_BOT_TOKEN"];
+  if (!token) throw new Error("Telegram bot token is not configured");
+  return token;
 }
 
 export function verifyTelegramWebhookSecret(actual: string | null, expected = webhookSecret()) {
@@ -61,23 +60,28 @@ export function verifyTelegramWebhookSecret(actual: string | null, expected = we
 }
 
 async function telegramApi<T = Record<string, unknown>>(method: string, payload: Record<string, unknown> = {}): Promise<T> {
-  const { key, gatewayKey } = apiCredentials();
-  const response = await fetch(`https://connector-gateway.lovable.dev/telegram/${method}`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${gatewayKey}`,
-      "X-Connection-Api-Key": key,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+  const token = botToken();
+  let response: Response;
+  try {
+    response = await fetch(`https://api.telegram.org/bot${token}/${encodeURIComponent(method)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    throw new Error("Could not reach Telegram");
+  }
   if (!response.ok) {
-    const details = (await response.text()).slice(0, 1000);
+    const details = (await response.text()).slice(0, 1000).replaceAll(token, "[redacted]");
     console.error(`Telegram request failed [${response.status}]: ${details}`);
-    throw new Error(`Telegram request failed (${response.status})`);
+    throw new Error(`Telegram request failed [${response.status}]: ${details}`);
   }
   const data = (await response.json()) as { ok?: boolean; result?: T; description?: string };
-  if (!data.ok) throw new Error(data.description || "Telegram rejected the request");
+  if (!data.ok) {
+    const details = (data.description || "Telegram rejected the request").slice(0, 1000).replaceAll(token, "[redacted]");
+    console.error(`Telegram request failed [${response.status}]: ${details}`);
+    throw new Error(details);
+  }
   return data.result as T;
 }
 
@@ -116,7 +120,7 @@ async function audit(input: {
     action: input.action,
     target_user_id: input.targetId ?? null,
     reason: input.reason?.slice(0, 1000) ?? null,
-    details: (input.details ?? {}) as unknown as Database["public"]["Tables"]["telegram_audit_logs"]["Insert"]["details"],
+    details: (input.details ?? {}) as NonNullable<Database["public"]["Tables"]["telegram_audit_logs"]["Insert"]["details"]>,
   });
   if (error) console.error("Telegram audit logging failed");
 }

@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Technical decisions
+- Telegram Bot API calls use the server-only `TELEGRAM_BOT_TOKEN` directly because the owner supplied a dedicated bot token; never expose or log it.
