@@ -1,5 +1,6 @@
 # Telegram Bot Work
 
-- [ ] Review and harden Telegram access, change the owner ID to 8017642813, and improve the bot start menu and control screen.
+- [ ] Harden Telegram admin access and public Mahiru input, change the owner ID to 8017642813, and improve the bot start menu and control screen.
+- [ ] Apply the selected protection against repeated anonymous Mahiru requests.
 - [ ] Restart the configured Telegram bot after the approved changes.
-- [ ] Forward Mahiru chat logs to the configured Telegram group using the privacy choice awaiting the owner.
+- [ ] Send Mahiru activity to the configured Telegram group using the selected privacy mode.
